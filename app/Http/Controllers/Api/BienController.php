@@ -23,9 +23,9 @@ class BienController extends Controller
         }
         if ($request->search) {
             $query->where(function($q) use ($request) {
-                $q->where('titre', 'ilike', '%'.$request->search.'%')
-                  ->orWhere('ville', 'ilike', '%'.$request->search.'%')
-                  ->orWhere('secteur', 'ilike', '%'.$request->search.'%');
+                $q->where('titre', 'like', '%'.$request->search.'%')
+                  ->orWhere('ville', 'like', '%'.$request->search.'%')
+                  ->orWhere('secteur', 'like', '%'.$request->search.'%');
             });
         }
 
@@ -121,7 +121,6 @@ class BienController extends Controller
     public function signaler(Request $request, $id)
     {
         $request->validate(['motif' => 'required|string']);
-        // Pour l'instant on log juste — à connecter à un système de modération
          return response()->json(['message' => 'Signalement enregistré. Merci !']);
     }
 }
